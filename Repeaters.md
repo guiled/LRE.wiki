@@ -1,0 +1,56 @@
+# Repeaters
+
+Repeaters in Let's Role make many builders suffering on events, entries, managing data, etc. LRE tends to facilitate to handle them.
+
+## Autodetection
+When accessing to a repeater, LRE recognizes it automatically and returns an LRE Repeater Object that implements many new features and event.
+
+## LRE Repeater and Entry
+There are two component overlay from LRE about Repeater and Entry.
+You can get en Entry like this :
+
+```js
+let repeater = sheet.get('myRepeater');
+let entryId = 'fdlzldi4';
+repeater.find(entryId);
+```
+
+Every component inside an repeater entry has a reference to its repeater and its entry objects.
+```js
+let component = sheet.get('myRepeater.fdlzldi4.labelDescription');
+log(component.entry().realId());    // > myRepeater.fdlzldi4
+```
+
+## Looping in repeater
+It is possible to use a new method called `each()` on LRE repeaters.
+
+```js
+init = lre(function (sheet) {
+  let total = 0;
+  sheet.get('myRepeater').each(function (entry, entryData, entryId) {
+    total += entryData.cost;
+  });
+  log(total);
+});
+```
+
+## Events
+There are four new events for repeaters, here is a code sample
+```js
+init = lre(function (sheet) {
+    let rep = sheet.get('rep2');
+    rep.on('init', function (repeater, entry, entryId, data) {
+        // This event is triggered when clicking on "Add"
+    });
+    rep.on('delete', function (repeater, entryId, data) {
+        // This event is triggered when deleting an entry
+    });
+    rep.on('edit', function (repeater, entry, entryId, data) {
+        // This event is triggered when clicking on "Edit" icon
+    });
+    rep.on('change', function (repeater, entry, entryId, newData, oldData) {
+        // This event is triggered when something changed in the entry data
+    });
+});
+
+```
