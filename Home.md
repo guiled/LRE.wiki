@@ -51,7 +51,7 @@ Multichoice is an LRE extension of Choice LRE component with some more features 
 ### Events
 * limit : when user try to chose more that allowed choice number (see maxChoiceNb)
 
-## Repeater
+## [Repeater](https://github.com/guiled/LRE/wiki/Repeaters)
 Repeater is an LRE extension of Repeater basic component with some more features :
 * each(function) : browse every entries and run the function passed as argument. The function has three arguments : entry LRE component, entryData, entryId
 * each(componentName, function) : like each(function) but the function receive the component inside each entry instead of the entry itself
