@@ -34,6 +34,17 @@ init = lre(function (sheet) {
 });
 ```
 
+It is possible to loop in repeater and directly get a component in each entry
+```js
+init = lre(function (sheet) {
+  let total = 0;
+  sheet.get('myRepeater').each('cost', function (component, entryData, entryId) {
+    total += component.value();
+  });
+  log(total);
+});
+```
+
 ## Events
 There are four new events for repeaters, here is a code sample
 ```js
