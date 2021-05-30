@@ -27,8 +27,9 @@ Component is an LRE extension of basic Component with some more features :
 * data(name[, value]) : set or get a data attached to the component.
 * toggle() : display/hide the component
 * on(eventName, function) : it is possible to have more than one function attached to an event. Automatically enable events of eventName
+* on(eventName, subComponent, function) : it is possible to have more than one function attached to an delegated event. Automatically enable events of eventName.
 * off(eventName[, function]) : detach all event handler or a specific one only
-* trigger(eventName[, args…]) : call all functions attached to the event name
+* off(eventName, subComponent[, function]) : detach all event handler or a specific one only delegated to a subComponent
 * disableEvent(eventName) : disable events without removing previously defined event handlers
 * enableEvent(eventName) : enable events with the previously defined event handlers
 
