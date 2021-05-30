@@ -60,3 +60,7 @@ Repeater is an LRE extension of Repeater basic component with some more features
 * edit : callback parameters (repeater, entry, entryId, data). This event is triggered when you click on "Edit" button
 * change : callback parameters (repeater, entry, entryId, newData, oldData). This event is triggered when you click on "Save" button.
 
+## Various functions
+* isObject(any):boolean
+* strlen(String):int  : because of [SB-62](https://tracker.lets-role.dev/youtrack/issue/SB-62) String.length always returns 0, strlen compute it. Don't use it too much as it a quite slow.
+* isNaN(any):boolean : this basic javascript function is not defined in Let's Role, it returns true if the parameter is not a number
