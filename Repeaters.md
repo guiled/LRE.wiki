@@ -71,6 +71,7 @@ init = lre(function (sheet) {
 
 ## Updating read view from changes
 The `change` and `save` events are often used to display in the Read view the new data from the entry data. You can return an object from the event handlers in order to set data to the read view. Returned values for all these handlers are merges into one big objects (first change events, then save events)
+
 Exemple :
 ```js
 rep.on('change', function (repeater, entry, entryId, newData, oldData) {
@@ -83,5 +84,33 @@ This code is similar to :
 ```js
 rep.on('change', function (repeater, entry, entryId, newData, oldData) {
     entry.find('lblTotalDamage').value(newData.value1 + newData.value2);
+});
+```
+The second code seems shorter indeed but the first one simplify the whole code.
+
+Exemple :
+```js
+rep.on('save', function (repeater, entry, entryId, newData, oldData) {
+    return {
+       lblTotalDamage: newData.value1 + newData.value2 + newData.value4
+    };
+});
+rep.on('change', function (repeater, entry, entryId, newData, oldData) {
+    return {
+       lblTotalDamage: newData.value1 + newData.value2,
+       lblFinalThing: newData.value3
+    };
+});
+rep.on('change', function (repeater, entry, entryId, newData, oldData) {
+    return {
+       lblFinalThing: newData.value5
+    };
+});
+```
+This code is similar to :
+```js
+rep.on('change', function (repeater, entry, entryId, newData, oldData) {
+    entry.find('lblTotalDamage').value(newData.value1 + newData.value2 + newData.value4);
+    entry.find('lblFinalThing').value(newData.value5);
 });
 ```
