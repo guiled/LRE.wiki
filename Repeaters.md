@@ -37,6 +37,7 @@ init = lre(function (sheet) {
 It is possible to loop in repeater and directly get a component in each entry
 ```js
 init = lre(function (sheet) {
+  // The following code will put in total the sum of every 'cost' component in the repeater
   let total = 0;
   sheet.get('myRepeater').each('cost', function (component, entryData, entryId) {
     total += component.value();
