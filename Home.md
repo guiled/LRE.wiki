@@ -65,3 +65,9 @@ Repeater is an LRE extension of Repeater basic component with some more features
 * isObject(any):boolean
 * strlen(String):int  : because of [SB-62](https://tracker.lets-role.dev/youtrack/issue/SB-62) String.length always returns 0, strlen compute it. Don't use it too much as it a quite slow.
 * isNaN(any):boolean : this basic javascript function is not defined in Let's Role, it returns true if the parameter is not a number
+* firstInit : this function can be declared like init and will be ran only once in whole life of a sheet. It takes one argument : an LRE Sheet
+```js
+firstInit = function (sheet) {
+  // do something like data intialisation
+};
+```
