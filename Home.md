@@ -17,6 +17,9 @@ Sheet is an LRE extension of Sheet basic component with some more features :
 * get(id) : return an LRE component 
 * initChoice(id) : return an LRE Choice
 * initMultichoice(id) : return an LRE Multichoice
+* data(name[, value[, isPersistent]) : set or get a [[data|Data]] attached to the component.
+* hasData(name) : test if a component has a [[data|Data]] attached (volatile or persistent)
+* deleteData(name) : remove a [[data|Data]] attached to the component (volatile or persistent)
 
 ## Component
 Component is an LRE extension of basic Component with some more features :
@@ -24,7 +27,9 @@ Component is an LRE extension of basic Component with some more features :
 * realId() : get the id of an element for direct access through sheet.get(id). Useful for component inside repeaters (generate an id like repeaterId.entryId.componentId)
 * sheet() : return the sheet extended with LRE of the component
 * parent() : return the parent extended with LRE of the component
-* data(name[, value]) : set or get a data attached to the component.
+* data(name[, value[, isPersistent]) : set or get a [[data|Data]] attached to the component.
+* hasData(name) : test if a component has a [[data|Data]] attached (volatile or persistent)
+* deleteData(name) : remove a [[data|Data]] attached to the component (volatile or persistent)
 * toggle() : display/hide the component
 * on(eventName, function) : it is possible to have more than one function attached to an event. Automatically enable events of eventName
 * on(eventName, subComponent, function) : it is possible to have more than one function attached to an delegated event. Automatically enable events of eventName.
@@ -51,7 +56,7 @@ Multichoice is an LRE extension of Choice LRE component with some more features 
 ### Events
 * limit : when user try to chose more that allowed choice number (see maxChoiceNb)
 
-## [Repeater](https://github.com/guiled/LRE/wiki/Repeaters)
+## [[Repeater|Repeaters]]
 Repeater is an LRE extension of Repeater basic component with some more features :
 * each(function) : browse every entries and run the function passed as argument. The function has three arguments : entry LRE component, entryData, entryId
 * each(componentName, function) : like each(function) but the function receive the component inside each entry instead of the entry itself
