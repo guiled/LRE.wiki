@@ -20,6 +20,7 @@ Sheet is an LRE extension of Sheet basic component with some more features :
 * data(name[, value[, isPersistent]) : set or get a [[data|Data]] attached to the component.
 * hasData(name) : test if a component has a [[data|Data]] attached (volatile or persistent)
 * deleteData(name) : remove a [[data|Data]] attached to the component (volatile or persistent)
+* setData(object) : this existing method has been modified in order to bypass the limitation of 20 sets. This method is now asynchronous (data arre saved few ms after setData() call.
 
 ## Component
 Component is an LRE extension of basic Component with some more features :
@@ -37,6 +38,7 @@ Component is an LRE extension of basic Component with some more features :
 * off(eventName, subComponent[, function]) : detach all event handler or a specific one only delegated to a subComponent
 * disableEvent(eventName) : disable events without removing previously defined event handlers
 * enableEvent(eventName) : enable events with the previously defined event handlers
+* value([mixed]) : this method has been changed and is now async (you can notice the changes after a very short delay). Moreover it may be lighter in usage with Let's Role servers.
 
 ## Choice
 Choice is an LRE extension of Choice basic component with some more features :
