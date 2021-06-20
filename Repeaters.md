@@ -3,21 +3,23 @@
 Repeaters in Let's Role make many builders suffering on events, entries, managing data, etc. LRE tends to facilitate to handle them.
 
 ## Autodetection
-When accessing to a repeater, LRE recognizes it automatically and returns an LRE Repeater Object that implements many new features and event.
+It has been noticed that repeaters are badly initialized in Let's Role and have different initial behaviour between System builder table and real Let's Role table (2020-06-01). That's why it has been decided to cancel works on repeater autodetection until a day when it will be more stable.
+To initialize a repeater use `sheet.initRepeater()` method that works like `sheet.get()`
+
 
 ## LRE Repeater and Entry
 There are two component overlay from LRE about Repeater and Entry.
 You can get en Entry like this :
 
 ```js
-let repeater = sheet.get('myRepeater');
+let repeater = sheet.initRepeater('myRepeater');
 let entryId = 'fdlzldi4';
 repeater.find(entryId);
 ```
 
 Every component inside an repeater entry has a reference to its repeater and its entry objects.
 ```js
-let component = sheet.get('myRepeater.fdlzldi4.labelDescription');
+let component = sheet.initRepeater('myRepeater.fdlzldi4.labelDescription');
 log(component.entry().realId());    // > myRepeater.fdlzldi4
 ```
 
@@ -27,7 +29,7 @@ It is possible to use a new method called `each()` on LRE repeaters.
 ```js
 init = lre(function (sheet) {
   let total = 0;
-  sheet.get('myRepeater').each(function (entry, entryData, entryId) {
+  sheet.initRepeater('myRepeater').each(function (entry, entryData, entryId) {
     total += entryData.cost;
   });
   log(total);
@@ -39,7 +41,7 @@ It is possible to loop in repeater and directly get a component in each entry
 init = lre(function (sheet) {
   // The following code will put in total the sum of every 'cost' component in the repeater
   let total = 0;
-  sheet.get('myRepeater').each('cost', function (component, entryData, entryId) {
+  sheet.initRepeater('myRepeater').each('cost', function (component, entryData, entryId) {
     total += component.value();
   });
   log(total);
@@ -50,7 +52,7 @@ init = lre(function (sheet) {
 There are four new events for repeaters, here is a code sample
 ```js
 init = lre(function (sheet) {
-    let rep = sheet.get('rep2');
+    let rep = sheet.initRepeater('rep');
     rep.on('init', function (repeater, entry, entryId, data) {
         // This event is triggered when clicking on "Add"
     });
