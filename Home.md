@@ -63,7 +63,7 @@ Repeater is an LRE extension of Repeater basic component with some more features
 * each(function) : browse every entries and run the function passed as argument. The function has three arguments : entry LRE component, entryData, entryId
 * each(componentName, function) : like each(function) but the function receive the component inside each entry instead of the entry itself
 ### Events
-* init : callback parameters (repeater, entry, entryId, data). This event is triggered when you click on "Add…" button
+* init : callback parameters (repeater, entry, entryId, data). This event is triggered when you click on "Add…" button ( On 2022.02.14 there is a bug in Let's Role Beta that doesn't allow to detect easily this event : user MUST click somewhere on the repeater after a change inside the Editable View for the new entry to be initiated).
 * delete : callback parameters (repeater, entryId, oldData). This event is triggered when an entry is deleted
 * edit : callback parameters (repeater, entry, entryId, data). This event is triggered when you click on "Edit" button
 * save : callback parameters (repeater, entry, entryId, newData, oldData). This event is triggered when you click on "Done".
