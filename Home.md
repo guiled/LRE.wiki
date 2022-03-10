@@ -49,7 +49,7 @@ Choice is an LRE extension of Choice basic component with some more features :
 * label() : get the label of the chosen choice
 * row() : get the row content from the Table of the chosen choice. (Choice.populate needs to be called with the tableName
  
-## Multichoice
+## [[Multichoice|Multichoices]]
 Multichoice is an LRE extension of Choice LRE component with some more features :
 * maxChoiceNb(int) : define a max number of selected choice. If 0, no limit.
 * clear(), unselectAll(), selectNone() : select no choice
