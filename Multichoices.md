@@ -10,12 +10,44 @@ The multichoices in LRE can be limited with various rules with the method `multi
 `multichoice.maxChoiceNb(number)`
 * `number` : the maximum number of checked values
 
-Exemple : `multichoice.maxChoiceNb(4)`
-This limit to 4 checked value
+Example : 
+```js
+init = lre(function (sheet) {
+    const theChoice = sheet.initMultiChoice('theChoice');
+    theChoice.setChoices({
+        "1": 'First element',
+        "2": 'Second element',
+        "3": 'Third element',
+        "4": 'Fourth element',
+        "5": 'Fifth element',
+    });
+    theChoice.maxChoiceNb(3);
+});
+```
+[[https://github.com/guiled/LRE/blob/main/docs/assets/multichoice_simple.gif|alt=Simple multichoice limitation]]
 
 ### Limit by dynamic number
 `multichoice.maxChoiceNb(maxDefiner)`
 * `maxDefiner` : a function that returns a number as the limit of the multichoice
+
+Example : 
+```js
+init = lre(function (sheet) {
+    const theChoice = sheet.initMultiChoice('theChoice');
+    theChoice.setChoices({
+        "1": 'First element',
+        "2": 'Second element',
+        "3": 'Third element',
+        "4": 'Fourth element',
+        "5": 'Fifth element',
+    });
+    theChoice.maxChoiceNb(function () {
+        return sheet.get('txtMax').value();
+    });
+});
+```
+
+[[https://github.com/guiled/LRE/blob/main/docs/assets/multichoice_dynamic.gif|alt=Dynamic multichoice limitation]]
 
 ### Limit by calculation
 `multichoice.maxChoiceNb(number, dataSelector)`
