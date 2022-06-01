@@ -43,6 +43,10 @@ log('Total strength = ' + (parseInt(sheet.get('strength').value()) + bonusStreng
 
 This simple solution makes the code a little harder to read and some exhaustive systems have dozens of `parseInt` in their script. Moreover you can lose time coding and debugging your system because you forgot to add `parseInt`.
 
+An example of parseInt forest in D&D4 system :
+
+<img src="images/dd4_parseInt.png" width="400" />
+
 ### LRE solution = LRE_AUTONUM
 
 LRE offers a flag that allows you to have automaticaly a `number value` when it is a numeric value (a string containing a number) in the component. This works for integer and decimal numbers. So you don't need to use `parseInt` or `parseFloat` anymore.
