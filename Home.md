@@ -13,7 +13,7 @@ sheet parameter is an object extending Let's Role sheet component. Every compone
 
 ## Automatic number
 
-LRE allows you to convert automaticaly component values to number when they are numeric by setting `LRE_AUTONUM = true` in your system init.
+LRE allows you to convert automaticaly component values and table data to number when they are numeric by setting `LRE_AUTONUM = true` in your system init.
 
 ### Problem description
 
@@ -47,6 +47,17 @@ An example of parseInt forest in D&D4 system :
 
 <img src="images/dd4_parseInt.png" width="400" />
 
+We can notice the same problem with table data. The following code shows that table data are always strings. (notice the double-quotes around the numbers that mean `val` is a string)
+```js
+Tables.get('test').each(log);
+/*
+Log output :
+Object { id: "1", val: "42" }
+Object { id: "2", val: "2.3" }
+Object { id: "3", val: "23E2D" }
+*/
+```
+
 ### LRE solution = LRE_AUTONUM
 
 LRE offers a flag that allows you to have automaticaly a `number value` when it is a numeric value (a string containing a number) in the component. This works for integer and decimal numbers. So you don't need to use `parseInt` or `parseFloat` anymore.
@@ -62,6 +73,19 @@ const init = lre(function (sheet) {
     Total strength = 13
   */
 };
+```
+
+The flag allows to automaticaly convert to number the table data as well. The following code from a previous example shows how the data is converted to number when possible. (notice that double-quotes are no more around `val` because they are real numbers and not string anymore ; this happens only when possible as you can see for the third data that keeps being a string)
+
+```js
+LRE_AUTONUM = true;
+Tables.get('test').each(log);
+/*
+Log output :
+Object { id: 1, val: 42 }
+Object { id: 2, val: 2.3 }
+Object { id: 3, val: "23E2D" }
+*/
 ```
 
 ## Sheet
