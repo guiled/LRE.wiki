@@ -11,82 +11,10 @@ init = lre(function (sheet) {
 ```
 sheet parameter is an object extending Let's Role sheet component. Every component retrieved with sheet.get() is an LRE component, every component retrieved with lreComponent.find() is an LRE component.
 
-## Automatic number
+## [[Automatic number|Autonum]]
 
 LRE allows you to convert automaticaly component values and table data to number when they are numeric by setting `LRE_AUTONUM = true` in your system init.
-
-### Problem description
-
-The following code used on Let's Role script raises a difficulty :
-```js
-const bonusStrength = 1;
-log('Base strength = ' + sheet.get('strength').value());
-log('Total strength = ' + (sheet.get('strength').value() + bonusStrength));
-/* log output example
-  Base strength = 12
-  Total strength = 121
-*/
-```
-The `bonus` should be mathematicaly added to the `strength` component value but we can see that it is concatenated.
-
-One common way to prevent this problem is to add `parseInt()` function every where it is needed. The previous code is fixed as followed
-
-```js
-const bonusStrength = 1;
-log('Base strength = ' + sheet.get('strength').value());
-log('Total strength = ' + (parseInt(sheet.get('strength').value()) + bonusStrength));
-/* log output example
-  Base strength = 12
-  Total strength = 13
-*/
-```
-
-This simple solution makes the code a little harder to read and some exhaustive systems have dozens of `parseInt` in their script. Moreover you can lose time coding and debugging your system because you forgot to add `parseInt`.
-
-An example of parseInt forest in D&D4 system :
-
-<img src="images/dd4_parseInt.png" width="400" />
-
-We can notice the same problem with table data. The following code shows that table data are always strings. (notice the double-quotes around the numbers that mean `val` is a string)
-```js
-Tables.get('test').each(log);
-/*
-Log output :
-Object { id: "1", val: "42" }
-Object { id: "2", val: "2.3" }
-Object { id: "3", val: "23E2D" }
-*/
-```
-
-### LRE solution = LRE_AUTONUM
-
-LRE offers a flag that allows you to have automaticaly a `number value` when it is a numeric value (a string containing a number) in the component. This works for integer and decimal numbers. So you don't need to use `parseInt` or `parseFloat` anymore.
-`LRE_AUTONUM` is `false` by default and can be changed anywhere in your system code
-```js
-const init = lre(function (sheet) {
-  LRE_AUTONUM = true;
-  const bonusStrength = 1;
-  log('Base strength = ' + sheet.get('strength').value());
-  log('Total strength = ' + (sheet.get('strength').value() + bonusStrength));
-  /* log output example
-    Base strength = 12
-    Total strength = 13
-  */
-};
-```
-
-The flag allows to automaticaly convert to number the table data as well. The following code from a previous example shows how the data is converted to number when possible. (notice that double-quotes are no more around `val` because they are real numbers and not string anymore ; this happens only when possible as you can see for the third data that keeps being a string)
-
-```js
-LRE_AUTONUM = true;
-Tables.get('test').each(log);
-/*
-Log output :
-Object { id: 1, val: 42 }
-Object { id: 2, val: 2.3 }
-Object { id: 3, val: "23E2D" }
-*/
-```
+Click on this section title to see details
 
 ## Sheet
 Sheet is an LRE extension of Sheet basic component with some more features :
