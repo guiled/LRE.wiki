@@ -4,7 +4,9 @@ Repeaters in Let's Role make many builders suffering on events, entries, managin
 
 ## Autodetection
 It has been noticed that repeaters are badly initialized in Let's Role and have different initial behaviour between System builder table and real Let's Role table (2020-06-01). That's why it has been decided to cancel works on repeater autodetection until a day when it will be more stable.
-To initialize a repeater use `sheet.initRepeater()` method that works like `sheet.get()`
+To initialize a repeater use `sheet.initRepeater()` method that works like `sheet.get()` 
+
+⚠️ It is strongly recommended (not to say `mandatory`) to use `sheet.initRepeater()` for each repeater you have in order to prevent any unhandled behaviour…
 
 
 ## LRE Repeater and Entry
