@@ -49,10 +49,17 @@ init = lre(function (sheet) {
 ```
 
 ## Events
-There are four new events for repeaters, here is a code sample
+There are seven new events for repeaters, here is a code sample
 ```js
 init = lre(function (sheet) {
     let rep = sheet.initRepeater('rep');
+    rep.on('initread', function (repeater, entry, entryId, data) {
+        // This event is triggered immediately on every repeater lines
+        // and on every newly added lines
+    });
+    rep.on('initedit', function (repeater, entry, entryId, data) {
+        // This event is triggered when clicking on "Add" or "Edit"
+    });
     rep.on('init', function (repeater, entry, entryId, data) {
         // This event is triggered when clicking on "Add"
     });
@@ -70,6 +77,25 @@ init = lre(function (sheet) {
         // This event is triggered when clicking on "Done…" button for an entry
         // It's like the 'change' event but is triggered even if there is no change in the entry data
     });
+```
+
+## Repeater initialisation
+Two events have been added in order to ease the use of repeaters. You don't have to use complicated functions and code.
+
+The `initread` event allows you to initialize your repeater lines on sheet init. This allows you to have only one code to put some interactions on the repeater. Following code shows how to have an icon in every `weapons` repeater lines that can be clicked in order to use the weapon. This works for all current and future lines in the repeater.
+```js
+  const repeater = sheet.initRepeater('weapons');
+  repeater.on('initread', function (repeater, entry, entryId, entryData) {
+    entry.find('useWeapon').on('click', useWeaponCallback);
+  });
+```
+
+The `initedit` event allow you to initialize the edit view of the repeater. The following code shows how to fill a choice automatically when you show the edit view (of course, this can be in the view, but it is only here for example purpose)
+```js
+  const repeater = sheet.initRepeater('weapons');
+  repeater.on('initedit', function (repeater, entry, entryId, entryData) {
+    entry.find('typeChoice').populate('weaponTypeTable', 'typeName');
+  });
 ```
 
 ## Updating read view from changes
