@@ -103,7 +103,7 @@ The `initedit` event allow you to initialize the edit view of the repeater. The 
 ## Updating read view from changes
 The `change` and `save` events are often used to display in the Read view the new data from the entry data. You can return an object from the event handlers in order to set data to the read view. Returned values for all these handlers are merges into one big objects (first change events, then save events)
 
-Exemple :
+Example :
 ```js
 rep.on('change', function (repeater, entry, entryId, newData, oldData) {
     return {
@@ -119,7 +119,7 @@ rep.on('change', function (repeater, entry, entryId, newData, oldData) {
 ```
 The second code seems shorter indeed but the first one simplify the whole code.
 
-Exemple :
+Example :
 ```js
 rep.on('save', function (repeater, entry, entryId, newData, oldData) {
     return {
