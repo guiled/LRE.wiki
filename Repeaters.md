@@ -14,14 +14,14 @@ There are two component overlay from LRE about Repeater and Entry.
 You can get en Entry like this :
 
 ```js
-let repeater = sheet.initRepeater('myRepeater');
+let repeater = sheet.initRepeater('myRepeater', 'readViewId');
 let entryId = 'fdlzldi4';
 repeater.find(entryId);
 ```
 
 Every component inside an repeater entry has a reference to its repeater and its entry objects.
 ```js
-let component = sheet.initRepeater('myRepeater.fdlzldi4.labelDescription');
+let component = sheet.find('myRepeater.fdlzldi4.labelDescription');
 log(component.entry().realId());    // > myRepeater.fdlzldi4
 ```
 
@@ -31,7 +31,7 @@ It is possible to use a new method called `each()` on LRE repeaters.
 ```js
 init = lre(function (sheet) {
   let total = 0;
-  sheet.initRepeater('myRepeater').each(function (entry, entryData, entryId) {
+  sheet.initRepeater('myRepeater', 'readViewId').each(function (entry, entryData, entryId) {
     total += entryData.cost;
   });
   log(total);
@@ -43,7 +43,7 @@ It is possible to loop in repeater and directly get a component in each entry
 init = lre(function (sheet) {
   // The following code will put in total the sum of every 'cost' component in the repeater
   let total = 0;
-  sheet.initRepeater('myRepeater').each('cost', function (component, entryData, entryId) {
+  sheet.initRepeater('myRepeater', 'readViewId').each('cost', function (component, entryData, entryId) {
     total += component.value();
   });
   log(total);
@@ -54,7 +54,7 @@ init = lre(function (sheet) {
 There are seven new events for repeaters, here is a code sample
 ```js
 init = lre(function (sheet) {
-    let rep = sheet.initRepeater('rep');
+    let rep = sheet.initRepeater('rep', 'readViewd');
     rep.on('initread', function (repeater, entry, entryId, data) {
         // This event is triggered immediately on every repeater lines
         // and on every newly added lines
@@ -86,7 +86,7 @@ Two events have been added in order to ease the use of repeaters. You don't have
 
 The `initread` event allows you to initialize your repeater lines on sheet init. This allows you to have only one code to put some interactions on the repeater. Following code shows how to have an icon in every `weapons` repeater lines that can be clicked in order to use the weapon. This works for all current and future lines in the repeater.
 ```js
-  const repeater = sheet.initRepeater('weapons');
+  const repeater = sheet.initRepeater('weapons', 'readview_Weapons');
   repeater.on('initread', function (repeater, entry, entryId, entryData) {
     entry.find('useWeapon').on('click', useWeaponCallback);
   });
@@ -94,7 +94,7 @@ The `initread` event allows you to initialize your repeater lines on sheet init.
 
 The `initedit` event allow you to initialize the edit view of the repeater. The following code shows how to fill a choice automatically when you show the edit view (of course, this can be in the view, but it is only here for example purpose)
 ```js
-  const repeater = sheet.initRepeater('weapons');
+  const repeater = sheet.initRepeater('weapons', 'readview_Weapons');
   repeater.on('initedit', function (repeater, entry, entryId, entryData) {
     entry.find('typeChoice').populate('weaponTypeTable', 'typeName');
   });
