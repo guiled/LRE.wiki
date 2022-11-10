@@ -64,7 +64,7 @@ Multichoice is an LRE extension of Choice LRE component with some more features 
 * limit : when user try to chose more that allowed choice number (see maxChoiceNb)
 
 ## [[Repeater|Repeaters]]
-Repeater is an LRE extension of Repeater basic component with some more features. It must be initiated with `sheet.initRepeater(id)`
+Repeater is an LRE extension of Repeater basic component with some more features. It must be initiated with `sheet.initRepeater(id, readViewId)`
 * each(function) : browse every entries and run the function passed as argument. The function has three arguments : entry LRE component, entryData, entryId
 * each(componentName, function) : like each(function) but the function receive the component inside each entry instead of the entry itself
 ### Events
