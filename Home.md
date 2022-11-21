@@ -44,6 +44,7 @@ Component is an LRE extension of basic Component with some more features :
 * disableEvent(eventName) : disable events without removing previously defined event handlers
 * enableEvent(eventName) : enable events with the previously defined event handlers
 * value([mixed]) : this method has been changed and is now async (you can notice the changes after a very short delay). Moreover it may be lighter in usage with Let's Role servers.
+* autoSaveClasses() : every classes you will add or remove to the component will be saved for the next load of the sheet.
 
 ## Choice
 Choice is an LRE extension of Choice basic component with some more features :
