@@ -77,6 +77,11 @@ Repeater is an LRE extension of Repeater basic component with some more features
 * save : callback parameters (repeater, entry, entryId, newData, oldData). This event is triggered when you click on "Done".
 * change : callback parameters (repeater, entry, entryId, newData, oldData). This event is like "save" event but is triggered only for changed entries.
 
+## Icons ##
+
+Icons have a specific behavior to handle changes on click. It is called [[toggling]].
+
+
 ## Various functions
 * isObject(any):boolean
 * strlen(String):int  : because of [SB-62](https://tracker.lets-role.dev/youtrack/issue/SB-62) String.length always returns 0, strlen compute it. Don't use it too much as it a quite slow.
