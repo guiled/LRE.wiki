@@ -34,6 +34,7 @@ The idea is to control the toggling behaviour with the togglingData parameter.
 const togglingData = {
   visible: {
     icon: 'eye',
+    classes: ['text-success'],
     show: ['label1', 'label2'],
     hide: ['label3'],
     showflex: ['container1'],
@@ -49,3 +50,4 @@ icon.toggling(togglingData);
 This code shows how to make the icon controlling the visibility of many elements
 When the icon is on "visible" (with an eye), `label1` and `label2` are displayed, `label3` is hidden. `showflex` and `hideflex` are used for components that have `d-flex` class and needs to remove it to make them hidden with `d-none`. So `container1` is visible while `container2` is not.
 When then icon is on "hidden" (with an slashed eye), `label1`, `label2` and `container1` are hidden, `label3` and `container2` are shown.
+The `classes` parameter allow to toggle classes. So in this example, the `eye` icon is green, the `eye-slashed` icon is in default color.
