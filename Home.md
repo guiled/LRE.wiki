@@ -20,8 +20,6 @@ Click on this section title to see details
 Sheet is an LRE extension of Sheet basic component with some more features :
 * raw() : get the original Sheet component
 * get(id) : return an LRE component 
-* initChoice(id) : return an LRE Choice
-* initMultichoice(id) : return an LRE Multichoice
 * data(name[, value[, isPersistent]) : set or get a [[data|Data]] attached to the component.
 * hasData(name) : test if a component has a [[data|Data]] attached (volatile or persistent)
 * deleteData(name) : remove a [[data|Data]] attached to the component (volatile or persistent)
@@ -65,7 +63,7 @@ Multichoice is an LRE extension of Choice LRE component with some more features 
 * limit : when user try to chose more that allowed choice number (see maxChoiceNb)
 
 ## [[Repeater|Repeaters]]
-Repeater is an LRE extension of Repeater basic component with some more features. It must be initiated with `sheet.initRepeater(id, readViewId)`
+Repeater is an LRE extension of Repeater basic component with some more features.
 * each(function) : browse every entries and run the function passed as argument. The function has three arguments : entry LRE component, entryData, entryId
 * each(componentName, function) : like each(function) but the function receive the component inside each entry instead of the entry itself
 ### Events
