@@ -24,6 +24,7 @@ Sheet is an LRE extension of Sheet basic component with some more features :
 * hasData(name) : test if a component has a [[data|Data]] attached (volatile or persistent)
 * deleteData(name) : remove a [[data|Data]] attached to the component (volatile or persistent)
 * setData(object) : this existing method has been modified in order to bypass the limitation of 20 sets. This method is now asynchronous (data arre saved few ms after setData() call.
+* getSheetAlphaId() : returns a string of letters representing the id of the sheet (useful with dice roll tags that don't accept numbers)
 
 ## Component
 Component is an LRE extension of basic Component with some more features :
@@ -82,9 +83,11 @@ Icons have a specific behavior to handle changes on click. It is called [[toggli
 
 ## Various functions
 * isObject(any):boolean
-* strlen(String):int  : because of [SB-62](https://tracker.lets-role.dev/youtrack/issue/SB-62) String.length always returns 0, strlen compute it. Don't use it too much as it a quite slow.
+* strlen(string):int  : because of [SB-62](https://tracker.lets-role.dev/youtrack/issue/SB-62) String.length always returns 0, strlen compute it. Don't use it too much as it a quite slow.
 * isNaN(any):boolean : this basic javascript function is not defined in Let's Role, it returns true if the parameter is not a number
 * firstInit : this function can be declared like init and will be ran only once in whole life of a sheet. It takes one argument : an LRE Sheet. It must return a boolean to indicate that this firstInit must be done again the next time (`return false`) or must not be done again (`return true`)
+* intToAlpha(number) : this function returns an encoded string representing the number with letters
+* alphaToNum(string) : this function returns the number decoded from a string
 
 ```js
 firstInit = function (sheet) {
