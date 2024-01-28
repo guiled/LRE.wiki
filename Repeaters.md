@@ -49,6 +49,7 @@ You can define a component that can be clicked to sort a repeater on a particula
 init = lre(function (sheet) {
   // The following code will make the component with id 'columnTitle' clickable and make the repeater sorted (asc / desc) on column 'columnId'
   sheet.get('myRepeater').setSorter('columnTitle', 'columnId');
+};
 ```
 
 ## Events
