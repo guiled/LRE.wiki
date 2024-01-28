@@ -2,19 +2,12 @@
 
 Repeaters in Let's Role make many builders suffering on events, entries, managing data, etc. LRE tends to facilitate to handle them.
 
-## Autodetection
-It has been noticed that repeaters are badly initialized in Let's Role and have different initial behaviour between System builder table and real Let's Role table (2020-06-01). That's why it has been decided to cancel works on repeater autodetection until a day when it will be more stable.
-To initialize a repeater use `sheet.initRepeater()` method that works like `sheet.get()` 
-
-⚠️ It is strongly recommended (not to say `mandatory`) to use `sheet.initRepeater()` for each repeater you have in order to prevent any unhandled behaviour…
-
-
 ## LRE Repeater and Entry
 There are two component overlay from LRE about Repeater and Entry.
 You can get en Entry like this :
 
 ```js
-let repeater = sheet.initRepeater('myRepeater', 'readViewId');
+let repeater = sheet.get('myRepeater');
 let entryId = 'fdlzldi4';
 repeater.find(entryId);
 ```
@@ -31,7 +24,7 @@ It is possible to use a new method called `each()` on LRE repeaters.
 ```js
 init = lre(function (sheet) {
   let total = 0;
-  sheet.initRepeater('myRepeater', 'readViewId').each(function (entry, entryData, entryId) {
+  sheet.get('myRepeater').each(function (entry, entryData, entryId) {
     total += entryData.cost;
   });
   log(total);
@@ -43,18 +36,26 @@ It is possible to loop in repeater and directly get a component in each entry
 init = lre(function (sheet) {
   // The following code will put in total the sum of every 'cost' component in the repeater
   let total = 0;
-  sheet.initRepeater('myRepeater', 'readViewId').each('cost', function (component, entryData, entryId) {
+  sheet.get('myRepeater').each('cost', function (component, entryData, entryId) {
     total += component.value();
   });
   log(total);
 });
 ```
 
+## Sort repeaters
+You can define a component that can be clicked to sort a repeater on a particular column.
+```js
+init = lre(function (sheet) {
+  // The following code will make the component with id 'columnTitle' clickable and make the repeater sorted (asc / desc) on column 'columnId'
+  sheet.get('myRepeater').setSorter('columnTitle', 'columnId');
+```
+
 ## Events
 There are seven new events for repeaters, here is a code sample
 ```js
 init = lre(function (sheet) {
-    let rep = sheet.initRepeater('rep', 'readViewd');
+    let rep = sheet.get('rep');
     rep.on('initread', function (repeater, entry, entryId, data) {
         // This event is triggered immediately on every repeater lines
         // and on every newly added lines
@@ -86,7 +87,7 @@ Two events have been added in order to ease the use of repeaters. You don't have
 
 The `initread` event allows you to initialize your repeater lines on sheet init. This allows you to have only one code to put some interactions on the repeater. Following code shows how to have an icon in every `weapons` repeater lines that can be clicked in order to use the weapon. This works for all current and future lines in the repeater.
 ```js
-  const repeater = sheet.initRepeater('weapons', 'readview_Weapons');
+  const repeater = sheet.get('weapons');
   repeater.on('initread', function (repeater, entry, entryId, entryData) {
     entry.find('useWeapon').on('click', useWeaponCallback);
   });
@@ -94,7 +95,7 @@ The `initread` event allows you to initialize your repeater lines on sheet init.
 
 The `initedit` event allow you to initialize the edit view of the repeater. The following code shows how to fill a choice automatically when you show the edit view (of course, this can be in the view, but it is only here for example purpose)
 ```js
-  const repeater = sheet.initRepeater('weapons', 'readview_Weapons');
+  const repeater = sheet.get('weapons');
   repeater.on('initedit', function (repeater, entry, entryId, entryData) {
     entry.find('typeChoice').populate('weaponTypeTable', 'typeName');
   });
