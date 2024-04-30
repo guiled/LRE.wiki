@@ -88,6 +88,8 @@ Icons have a specific behavior to handle changes on click. It is called [[toggli
 * firstInit : this function can be declared like init and will be ran only once in whole life of a sheet. It takes one argument : an LRE Sheet. It must return a boolean to indicate that this firstInit must be done again the next time (`return false`) or must not be done again (`return true`)
 * intToAlpha(number) : this function returns an encoded string representing the number with letters
 * alphaToNum(string) : this function returns the number decoded from a string
+* mt_rand(min, max) : give a random integer between min and max [inspired from php function mt_rand()](https://www.php.net/manual/fr/function.mt-rand.php)
+* stringify : transform a variable to a JSON text (very practical to debug and see sheet data with `log(stringify(sheet.getData())`. Inspired from [javascript JSON.stringify method](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify)
 
 ```js
 firstInit = function (sheet) {
