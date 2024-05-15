@@ -14,7 +14,7 @@ const togglingData = {
   visible: 'eye',
   hidden: 'eye-slashed',
 };
-const icon = sheet.initIcon('theIconId');
+const icon = sheet.get('theIconId');
 icon.toggling(togglingData);
 ```
 This code make the icon clickable and every click will make the icon going from eye icon to slashed eye icon.
