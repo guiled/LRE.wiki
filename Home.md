@@ -74,7 +74,7 @@ Repeater is an LRE extension of Repeater basic component with some more features
 * delete : callback parameters (repeater, entryId, oldData). This event is triggered when an entry is deleted
 * edit : callback parameters (repeater, entry, entryId, data). This event is triggered when you click on "Edit" button
 * save : callback parameters (repeater, entry, entryId, newData, oldData). This event is triggered when you click on "Done".
-* change : callback parameters (repeater, entry, entryId, newData, oldData). This event is like "save" event but is triggered only for changed entries.
+* entrychange : callback parameters (repeater, entry, entryId, newData, oldData). This event is like "save" event but is triggered only for changed entries.
 
 ## Icons ##
 
