@@ -47,7 +47,7 @@ Component is an LRE extension of basic Component with some more features :
 
 ## Choice
 Choice is an LRE extension of Choice basic component with some more features :
-* populate(function) : fill the Choice with the data return by the function passed as argument, which must return a valid array of objects for setChoices
+* populate(function) : fill the Choice with the data return by the function passed as argument, which must return a collection of objects valid for setChoices
 * populate(tableName, labelField, optional) : populate the Choice with data from table called 'tableName' using the column named 'labelField' as a label. Last parameter `optional` (default value: `false`) allows you to make the choice optional.
 * repopulate() : set back the choices set with previous populate() method.
 * getChoices() : returns all available Choices (). (Choice.populate needs to be called)
