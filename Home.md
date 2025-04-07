@@ -3,18 +3,31 @@
 ## What is LRE ?
 LRE (for Let's role enhanced) is a utility to facilitate use of some features of Let's role that are a bit tricky. LRE adds some more features to enhance let's role scripting experience.
 
+## LRE 7 ?
+LRE 7 is a major improvement of LRE fully written in typescript and fully tested. 
+
+### Breaking changes from LRE 6
+If you were already using LRE 6, you must consider the following breaking changes. The good counterpart is that LRE 7 comes with less breaking changes for vanilla Let's role scripting users.
+
+Here are the LRE6 features that don't work anymore. 
+- `LRE_AUTONUM = true` is now replaced by `lre.autoNum(true)`.
+- `lre()` still works but prefer using `lre.init()` instead.
+- `component.on()` replaces the previously defined event of the same type. Use the [[LRE aliased event notation|EventAlias]] like `component.on("update:second", …)`
+
 ## Usage
-The simplest LRE usage is as following
+LRE is easy to insert into your project. Copy/paste the content of the latest lre.js release, and change your `init` by adding `lre( … )` around the function.
+
 ```js
 init = lre(function (sheet) {
 };
 ```
-sheet parameter is an object extending Let's Role sheet component. Every component retrieved with sheet.get() is an LRE component, every component retrieved with lreComponent.find() is an LRE component.
+
+`sheet` parameter is an object extending Let's Role sheet component. Every component retrieved with `sheet.get()` is an LRE component, every component retrieved with `component.find()` is an LRE component.
 
 ## [[Automatic number|Autonum]]
 
-LRE allows you to convert automaticaly component values and table data to number when they are numeric by setting `LRE_AUTONUM = true` in your system init.
-Click on this section title to see details
+LRE allows you to automatically convert component values and table data to numbers when they are numeric by adding `lre.autoNum(true)` in your system init.
+Click [[here|Autonum]] to see details
 
 ## Sheet
 Sheet is an LRE extension of Sheet basic component with some more features :

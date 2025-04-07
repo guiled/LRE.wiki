@@ -1,6 +1,6 @@
 # Automatic number conversion
 
-LRE allows you to convert automaticaly component values and table data to number when they are numeric by setting `LRE_AUTONUM = true` in your system init.
+LRE allows you to automatically convert component values and table data to number when they are numeric by setting `lre.autoNum(true)` in your system script.
 
 <img src="images/agestring.jpg" width="400" />
 
@@ -16,9 +16,9 @@ log('Total strength = ' + (sheet.get('strength').value() + bonusStrength));
   Total strength = 121
 */
 ```
-The `bonus` should be mathematicaly added to the `strength` component value but we can see that it is concatenated.
+The `bonus` should be mathematically added to the `strength` component value but we can see that it is concatenated.
 
-One common way to prevent this problem is to add `parseInt()` function every where it is needed. The previous code is fixed as followed
+One common way to prevent this problem is to add `parseInt()` functions or `Number` API everywhere it is needed. The previous code is fixed as followed
 
 ```js
 const bonusStrength = 1;
@@ -47,13 +47,13 @@ Object { id: "3", val: "23E2D" }
 */
 ```
 
-### LRE solution = LRE_AUTONUM
+### LRE solution = `lre.autoNum(true)`
 
-LRE offers a flag that allows you to have automaticaly a `number value` when it is a numeric value (a string containing a number) in the component. This works for integer and decimal numbers. So you don't need to use `parseInt` or `parseFloat` anymore.
-`LRE_AUTONUM` is `false` by default and can be changed anywhere in your system code
+LRE offers a flag that allows you to automatically have a `number value` when it is a numeric value (a string containing a number) in the component. This works for integer and decimal numbers. So you don't need to use `parseInt`, `parseFloat` or `Number` anymore.
+`lre.autoNum` is set to `false` by default and can be changed anywhere in your system code. Please note that any code run before `lre.autoNum(true)` won't have any automatic conversions.
 ```js
 const init = lre(function (sheet) {
-  LRE_AUTONUM = true;
+  lre.autoNum(true);
   const bonusStrength = 1;
   log('Base strength = ' + sheet.get('strength').value());
   log('Total strength = ' + (sheet.get('strength').value() + bonusStrength));
@@ -64,10 +64,10 @@ const init = lre(function (sheet) {
 };
 ```
 
-The flag allows to automaticaly convert to number the table data as well. The following code from a previous example shows how the data is converted to number when possible. (notice that double-quotes are no more around `val` because they are real numbers and not string anymore ; this happens only when possible as you can see for the third data that keeps being a string)
+The flag allows to automatically convert to number the table data as well. The following code from a previous example shows how the data is converted to number when possible. (you can notice in the log output that double-quotes are no more around values of `val` because they are real numbers and not string anymore ; this happens only when possible as you can see for the third data that keeps being a string)
 
 ```js
-LRE_AUTONUM = true;
+lre.autoNum(true);
 Tables.get('test').each(log);
 /*
 Log output :
