@@ -89,3 +89,9 @@ Example with logs at `Trace` level, you can easily see that the error is located
 ## Internal LRE events
 
 You might encounter some LRE internal events. They are here to implements some advanced features and should not be manipulated by your script.
+
+## Why multiple event handlers instead of a single one ?
+
+It is a highly recommended to have the smallest functions you can that do one unique thing (at least everyone should try to reach this goal).
+With single event handlers it is very difficult to do that properly and for complex RPG rules the very large events can be hard to understand and debug.
+Having multiple event handlers open the possibility to code and name each small RPG rule and then easily structure your script, decreasing the time you spend struggling on a hidden bug about this wrong skill bonus computation.
