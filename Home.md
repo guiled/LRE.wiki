@@ -13,6 +13,8 @@ Here are the LRE6 features that don't work anymore.
 - `LRE_AUTONUM = true` is now replaced by `lre.autoNum(true)`.
 - `lre()` still works but prefer using `lre.init()` instead.
 - `component.on()` replaces the previously defined event of the same type. Use the [[LRE aliased event notation|EventAlias]] like `component.on("update:second", …)`
+- `isObject()` is replaced by `lre.isObject()`
+- `numToAlpha()` and `alphaToNum()` are respectively replaced by `lre.numToAlpha()` and `lre.alphaToNum()`
 
 ## Usage
 LRE is easy to insert into your project. Copy/paste the content of the latest lre.js release, and change your `init` by adding `lre( … )` around the function.
@@ -22,91 +24,29 @@ init = lre(function (sheet) {
 };
 ```
 
-`sheet` parameter is an object extending Let's Role sheet component. Every component retrieved with `sheet.get()` is an LRE component, every component retrieved with `component.find()` is an LRE component.
+You now have a richer `sheet` parameter that will give you rich components. See the [[Sheet documentation|Sheet]]
 
-## [[Automatic number|Autonum]]
+## LRE options
+LRE has some optional behaviors that must be manually activated
+- `LRE.setLogLevel()` in order to use the [[log feature provided by LRE|Logs]]
+- `LRE.autoNum()` that will convert all numeric value into numbers from components, tables, etc. (say goodbye to `parseInt()`). [[See the doc here|Autonum]]
+- `LRE.autoTransl()` that will translate all non numeric string value from components, tables, etc. (say goodbye to `_()` as well). [[See the doc here|Autotransl]]
 
-LRE allows you to automatically convert component values and table data to numbers when they are numeric by adding `lre.autoNum(true)` in your system init.
-Click [[here|Autonum]] to see details
-
-## Sheet
-Sheet is an LRE extension of Sheet basic component with some more features :
-* raw() : get the original Sheet component
-* get(id) : return an LRE component 
-* data(name[, value[, isPersistent]) : set or get a [[data|Data]] attached to the component.
-* hasData(name) : test if a component has a [[data|Data]] attached (volatile or persistent)
-* deleteData(name) : remove a [[data|Data]] attached to the component (volatile or persistent)
-* setData(object) : this existing method has been modified in order to bypass the limitation of 20 sets. This method is now asynchronous (data arre saved few ms after setData() call.
-* getSheetAlphaId() : returns a string of letters representing the id of the sheet (useful with dice roll tags that don't accept numbers)
-
-## Component
-Component is an LRE extension of basic Component with some more features :
-* raw() : get the original component
-* realId() : get the id of an element for direct access through sheet.get(id). Useful for component inside repeaters (generate an id like repeaterId.entryId.componentId)
-* sheet() : return the sheet extended with LRE of the component
-* parent() : return the parent extended with LRE of the component
-* data(name[, value[, isPersistent]) : set or get a [[data|Data]] attached to the component.
-* hasData(name) : test if a component has a [[data|Data]] attached (volatile or persistent)
-* deleteData(name) : remove a [[data|Data]] attached to the component (volatile or persistent)
-* toggle() : display/hide the component
-* on(eventName, function) : it is possible to have more than one function attached to an event. Automatically enable events of eventName
-* on(eventName, subComponent, function) : it is possible to have more than one function attached to an delegated event. Automatically enable events of eventName.
-* off(eventName[, function]) : detach all event handler or a specific one only
-* off(eventName, subComponent[, function]) : detach all event handler or a specific one only delegated to a subComponent
-* disableEvent(eventName) : disable events without removing previously defined event handlers
-* enableEvent(eventName) : enable events with the previously defined event handlers
-* value([mixed]) : this method has been changed and is now async (you can notice the changes after a very short delay). Moreover it may be lighter in usage with Let's Role servers.
-* autoSaveClasses() : every classes you will add or remove to the component will be saved for the next load of the sheet.
-
-## Choice
-Choice is an LRE extension of Choice basic component with some more features :
-* populate(function) : fill the Choice with the data return by the function passed as argument, which must return a collection of objects valid for setChoices
-* populate(tableName, labelField, optional) : populate the Choice with data from table called 'tableName' using the column named 'labelField' as a label. Last parameter `optional` (default value: `false`) allows you to make the choice optional.
-* repopulate() : set back the choices set with previous populate() method.
-* getChoices() : returns all available Choices (). (Choice.populate needs to be called)
-* label() : get the label of the chosen choice
-* row() : get the row content from the Table of the chosen choice. (Choice.populate needs to be called with the tableName
- 
-## [[Multichoice|Multichoices]]
-Multichoice is an LRE extension of Choice LRE component with some more features :
-* maxChoiceNb(int) : define a max number of selected choice. If 0, no limit.
-* clear(), unselectAll(), selectNone() : select no choice
-* selectAll() : select all choices. (Multichoice.populate needs to be called)
-* invert() : invert the selection of choice (if the number of new choices is greater than maxChoiceNb, then invert is cancelled ). (Multichoice.populate needs to be called)
-### Events
-* limit : when user try to chose more that allowed choice number (see maxChoiceNb)
-
-## [[Repeater|Repeaters]]
-Repeater is an LRE extension of Repeater basic component with some more features.
-* each(function) : browse every entries and run the function passed as argument. The function has three arguments : entry LRE component, entryData, entryId
-* each(componentName, function) : like each(function) but the function receive the component inside each entry instead of the entry itself
-### Events
-* initread : callback parameters (repeater, entry, entryId, data). This event is immediately triggered on each line of the repeater (read view) and everytime you click on "Done".
-* initedit : callback parameters (repeater, entry, entryId, data). This event is triggered when you click on "Add" or "Edit".
-* init : callback parameters (repeater, entry, entryId, data). This event is triggered when you click on "Add…" button ( On 2022.02.14 there is a bug in Let's Role Beta that doesn't allow to detect easily this event : user MUST click somewhere on the repeater after a change inside the Editable View for the new entry to be initiated).
-* delete : callback parameters (repeater, entryId, oldData). This event is triggered when an entry is deleted
-* edit : callback parameters (repeater, entry, entryId, data). This event is triggered when you click on "Edit" button
-* save : callback parameters (repeater, entry, entryId, newData, oldData). This event is triggered when you click on "Done".
-* entrychange : callback parameters (repeater, entry, entryId, newData, oldData). This event is like "save" event but is triggered only for changed entries.
-
-## Icons ##
-
-Icons have a specific behavior to handle changes on click. It is called [[toggling]].
-
-
-## Various functions
-* isObject(any):boolean
-* strlen(string):int  : because of [SB-62](https://tracker.lets-role.dev/youtrack/issue/SB-62) String.length always returns 0, strlen compute it. Don't use it too much as it a quite slow.
-* isNaN(any):boolean : this basic javascript function is not defined in Let's Role, it returns true if the parameter is not a number
-* firstInit : this function can be declared like init and will be ran only once in whole life of a sheet. It takes one argument : an LRE Sheet. It must return a boolean to indicate that this firstInit must be done again the next time (`return false`) or must not be done again (`return true`)
-* intToAlpha(number) : this function returns an encoded string representing the number with letters
-* alphaToNum(string) : this function returns the number decoded from a string
-* mt_rand(min, max) : give a random integer between min and max [inspired from php function mt_rand()](https://www.php.net/manual/fr/function.mt-rand.php)
-* stringify : transform a variable to a JSON text (very practical to debug and see sheet data with `log(stringify(sheet.getData())`. Inspired from [javascript JSON.stringify method](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify)
-
-```js
-firstInit = function (sheet) {
-  // do something like data intialisation
-  return true; // true means that the init is done and must not be done again
-};
-```
+## LRE features
+- [[LRE global functions|LREMisc]]
+- [[Sheet|Sheet]]
+- [[Tables]] and [[Dynamic tables|DynTable]]
+- [[Components]]
+- [[Repeaters|Repeater]]
+- [[Choices|Choice]] and [[Multichoices|MultiChoice]]
+- [[Containers|Container]]
+- [[Checkbox]]
+- [[Toggles|Toggle]]
+- [[Data providers|DataProvider]]
+- [[Component groups|Groups]]
+- [[Logs|Logs]]
+- [[Events|EventAlias]]
+- `strlen(string)` : because of [SB-62](https://tracker.lets-role.dev/youtrack/issue/SB-62) String.length always returns 0, strlen is a workaround. Don't use it too much as it is a quite slow.
+- `isNaN()`: this basic javascript function is not defined in Let's Role, it returns true if the parameter is not a number.
+- firstInit : this function can be declared like init and will be ran only once in whole life of a sheet. It takes one argument : an LRE Sheet. It must return a boolean to indicate that this firstInit must be done again the next time (`return false`) or must not be done again (`return true`)
+- mt_rand(min, max) : give a random integer between min and max [inspired from php function mt_rand()](https://www.php.net/manual/fr/function.mt-rand.php)
