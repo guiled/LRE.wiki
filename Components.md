@@ -85,15 +85,37 @@ As soon as you activate `lre.autoNum()` or `lre.autoTransl()`, the `component.va
 
 ## Additional data
 
+Inspired from good-old JQuery method, and the HTML-dom attribute, LRE provides
+a way to attach additional data to a component.
+
+`component.data(dataId: string, data?: any: persistent: boolean = false);`
+
+This method allows you to set and get a data of any type identified by a string as first parameter.
+
+```js
+component.data("dataName", "dataValue"); // set the value
+log(component.data("dataName")); // get the value
+```
+
+The third parameter is a boolean and, when it is `true`, the data will be stored for this sheet and will be reloaded every time you open the sheet. When this third parameter is `false` (default value), the component data will be lost as soon as you quit the table.
+
 ## Class enhancement : classes can be saved, toggled
 
-`autoLoadSaveClasses`
+One of the most common question concerning the system builder is "why do the classes I set to a component lost when I reload the table ?".
 
+Many have made some specific code to compute the classes on sheet init. LRE provides a very simple way to do that simply : 
+
+`component.autoLoadSaveClasses()`
+
+If you call this method on a component, every class changes you'll apply in your script will be restored at the last known state before quitting.
+There is no magic in it, so keep in mind the classes will be applied on sheet init, it won't be immediate (and it can't).
 
 ## Some customs events
 
-- `data-updated`
-- `class-updated`
+LRE Component has to more event aliases
+- `data-updated` : as soon as you add, update or remove a data on the component
+- `class-updated` : as soon as you add or remove a class by script on the component
+
 
 ## Others methods
 

@@ -73,6 +73,26 @@ component.on("customEvent:showHide", showHide);
 component.trigger("customEvent"); // it executes showHide function
 ```
 
+## Handler removing or overwrite
+
+If you want to definitely deactivate an event handler based on a alias, you can use `off()` like with vanilla Let's Role script.
+
+```js
+component.off("update:lifePoint");
+```
+
+If you call `on()` a second time with the same alias, only the last handler will be kept (it works like vanilla Let's Role script).
+
+```js
+component.on("click:event1", function () {
+    log("hello");
+});
+component.on("click:event1", function () {
+    log("world");
+});
+component.trigger("click"); // this will log only "world"
+```
+
 ## Logging information
 If you choose to enable the [[LRE logs|Logs]], an error during the execution of an event handler will be logged with additional information including the event alias. It can make debugging much easier (where the error is ? what triggered this code ?)!
 
@@ -86,9 +106,13 @@ Example with logs at `Trace` level, you can easily see that the error is located
 [LRE][TRC] Run events weapon:click (3ms)
 ```
 
-## Internal LRE events
+## LRE customs events
 
-You might encounter some LRE internal events. They are here to implements some advanced features and should not be manipulated by your script.
+You might encounter some LRE internal events. They are here to implements some advanced features. They are free to use but make sure not to overwrite any internal event handler(their aliases are suffixed with `__lre__`, you only have to **not use this text** in event aliases).
+
+## More events
+LRE provides some more events on some SB entities (component, sheet, …).
+You can find them in the documentation of each entity.
 
 ## Why multiple event handlers instead of a single one ?
 
