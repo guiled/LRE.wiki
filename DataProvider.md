@@ -38,10 +38,10 @@ Take this example, showing the "races" Table content:
 +-----------+----------+-------+-----------------------------+
 ```
 
-The following code shows you the kind of data `providedValue` returns.
+The following code shows you the kind of data that `providedValue()` returns.
 ```js
   const races = Tables.get("races");
-  log(races.providedValue);
+  log(races.providedValue());
   // Output:
   // {
   //   "human": { "id": "human", "name": "Human", "bonus": "+1", "description": "Versatile and adaptable" },
@@ -59,7 +59,7 @@ This kind of code can be directly used for setting choices in a Choice
 
 ```js
 const raceNames = races.select("name");
-log(raceNames.providedValue);
+log(raceNames.providedValue());
 // Output:
 // {
 //   "human": { "id": "human", "name": "Human" },

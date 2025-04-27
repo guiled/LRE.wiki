@@ -1,5 +1,7 @@
 # LRE Logs
 
+## Introduction
+
 LRE provides some log functions you can freely use. They of course all based on Let's role native `log()` function.
 All logs from LRE are prefixed with `[LRE]` and then the 
 

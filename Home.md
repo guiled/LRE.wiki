@@ -39,7 +39,7 @@ LRE has some optional behaviors that must be manually activated
 - [[Toggles|Toggle]]
 - [[Data providers|DataProvider]]
 - [[LRE global functions|LREMisc]]
-- [[Component groups|Groups]]
+- [[Component groups|Group]]
 - [[Logs|Logs]]
 - [[Events|EventAlias]]
 - `strlen(string)` : because of [SB-62](https://tracker.lets-role.dev/youtrack/issue/SB-62) String.length always returns 0, strlen is a workaround. Don't use it too much as it is a quite slow.

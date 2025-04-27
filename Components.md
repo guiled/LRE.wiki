@@ -1,6 +1,15 @@
 # Components
 
+## Introduction
+
 LRE greatly enhances the components from the original ones. While it keeps the same behavior in order to be transparent with your existing system, it adds many methods and features globally to all components, and some specific feature for some specific components.
+
+## realId
+
+`component.realId(): string`
+
+This method simply returns the component `id` if it is not in a repeater.
+Inside a repeater, this method return an string which pattern is `repeaterId.entryId.componentId`. This id can be use with `sheet.get()`
 
 ## dynamic setters : value(), text(), visible()
 
