@@ -12,7 +12,7 @@ This method simply returns the component `id` if it is not in a repeater.
 Inside a repeater, this method return an string which pattern is `repeaterId.entryId.componentId`. This id can be use with `sheet.get()`
 
 ## dynamic setters : value(), text(), visible()
-
+<a name="dynamic-setter"></a>
 This is one of the major and more powerful feature in LRE : you can define a dynamic value to a component by passing a component, a function or a Data Provider. it will automatically handles the changes that can affect the final value of the component.
 
 The methods that are dynamic are `value()`, `text()` and `visible()`. You can still pass a string, a number, an array or an object to these functions like with Let's Role, they can also receive the three following argument types.
@@ -124,6 +124,13 @@ There is no magic in it, so keep in mind the classes will be applied on sheet in
 LRE Component has to more event aliases
 - `data-updated` : as soon as you add, update or remove a data on the component
 - `class-updated` : as soon as you add or remove a class by script on the component
+
+Example
+```js
+component.on("data-updated", function (cmp) {
+    log("The data of " + component.realId() + " has been changed");
+});
+```
 
 
 ## Others methods
