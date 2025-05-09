@@ -30,7 +30,7 @@ LRE has some optional behaviors that must be manually activated
 
 ## LRE features
 - [[Sheet|Sheet]]
-- [[Tables]] and [[Dynamic tables|DynTable]]
+- [[Tables]]
 - [[Components]]
 - [[Repeaters|Repeater]]
 - [[Choices|Choice]] and [[Multichoices|MultiChoice]]
