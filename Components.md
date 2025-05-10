@@ -93,9 +93,8 @@ You can also pass a [[Data provider|DataProvider]] as a value of a component. If
 As soon as you activate `lre.autoNum()` or `lre.autoTransl()`, the `component.value()` method will return you a transform value : a text input containing a numeric value will return a number, a general text can be automatically translated using `_()`.
 
 ## Additional data
-
-Inspired from good-old JQuery method, and the HTML-dom attribute, LRE provides
-a way to attach additional data to a component.
+<a name="additional-data"></a>
+Inspired from good-old JQuery method, and the HTML-dom attribute, LRE provides a way to attach additional data to a component.
 
 `component.data(dataId: string, data?: any: persistent: boolean = false);`
 
