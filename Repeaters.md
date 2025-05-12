@@ -1,4 +1,6 @@
-# Repeaters
+# Repeaters in LRE 6 ⚠️ DEPRECATED ⚠️
+
+See [[see doc for LRE7|Repeater]]
 
 Repeaters in Let's Role make many builders suffering on events, entries, managing data, etc. LRE tends to facilitate to handle them.
 
