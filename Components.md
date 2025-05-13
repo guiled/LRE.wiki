@@ -58,7 +58,7 @@ The magic behind it : LRE detect that a component A is given as a value to compo
 
 ### Dynamic arg : Function
 
-You can use a function to set the value of a component with the returned value. LRE will execute the function in a mocked environment that blocks you from changing any component, open a prompt or roll a dice. The function should only be intended to compute a value.
+You can use a function to set the value of a component (or other properties) with the returned value. LRE will execute the function in a mocked environment that blocks you from changing any component, open a prompt or roll a dice. The function should only be intended to compute a value.
 
 ```js
 sheet.get("totalLockPicking").value(function () {
@@ -72,7 +72,7 @@ sheet.get("totalLockPicking").value(function () {
     } else {
         total -= bonusMalus.value();
     }
-    total += sheet.get("repeaterItems").sum("lockPickingBonus");
+    total += sheet.get("repeaterItems").provider().sum("lockPickingBonus");
     return total;
 });
 ```
@@ -82,7 +82,7 @@ The code above will compute the value of `totalLockPicking` based on the followi
  - you can add or subtract the value of the bonus/malus
  - then you must take into account the lock picking bonuses from the character items.
 
-LRE will run this calculation as soon as `baseLockPicking`, `checkboxLockPickingSpecialty`, `bonusmalusLockPicking` have their value changed, but as well when `bonusmalusLockPicking` classes are changed, or if you make any change in the repeater `repeaterItems` (see the doc for [[Repeaters|Repeater]] for more details about the `sum()` method)
+LRE will run this function again and set to the called method (`value()`, `visible()`, ...) as soon as `baseLockPicking`, `checkboxLockPickingSpecialty`, `bonusmalusLockPicking` have their value changed, but as well when `bonusmalusLockPicking` classes are changed, or if you make any change in the repeater `repeaterItems` (see the doc for [[Repeaters|Repeater]] for more details about the `sum()` method)
 
 ### Dynamic arg : Data Provider
 
