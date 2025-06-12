@@ -4,8 +4,7 @@
 LRE (for Let's role enhanced) is a utility to facilitate use of some features of Let's role that are a bit tricky. LRE adds some more features to enhance let's role scripting experience.
 
 ## LRE 7 ?
-LRE 7 is a major improvement of LRE fully written in typescript and fully tested. 
-
+LRE 7 is a major improvement of LRE, fully written in typescript and fully tested. 
 
 ## Usage
 LRE is easy to insert into your project. Copy/paste the content of the latest lre.js release, and change your `init` by adding `lre( … )` around the function.
@@ -42,9 +41,6 @@ LRE has some optional behaviors that must be manually activated
 - [[Component groups|Group]]
 - [[Logs|Logs]]
 - [[Events|EventAlias]]
-- `strlen(string)` : because of [SB-62](https://tracker.lets-role.dev/youtrack/issue/SB-62) String.length always returns 0, strlen is a workaround. Don't use it too much as it is a quite slow.
-- `isNaN()`: this basic javascript function is not defined in Let's Role, it returns true if the parameter is not a number.
-- mt_rand(min, max) : give a random integer between min and max [inspired from php function mt_rand()](https://www.php.net/manual/fr/function.mt-rand.php)
 
 ### Breaking changes from LRE 6
 If you were already using LRE 6, you must consider the following breaking changes. The good counterpart is that LRE 7 comes with less breaking changes for vanilla Let's role scripting users.
@@ -56,3 +52,4 @@ Here are the LRE6 features that won't work anymore.
 - `component.on()` replaces the previously defined event of the same type. Use the [[LRE aliased event notation|EventAlias]] like `component.on("update:second", …)`
 - `isObject()` is replaced by `lre.isObject()`
 - `numToAlpha()` and `alphaToNum()` are respectively replaced by `lre.numToAlpha()` and `lre.alphaToNum()`
+- `repeater` event `change` has been rename `entrychange`.

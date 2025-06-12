@@ -27,3 +27,7 @@ numToAlpha
 alphaToNum
 isObject
 ...
+
+- `strlen(string)` : because of [SB-62](https://tracker.lets-role.dev/youtrack/issue/SB-62) String.length always returns 0, strlen is a workaround. Don't use it too much as it is a quite slow.
+- `isNaN()`: this basic javascript function is not defined in Let's Role, it returns true if the parameter is not a number.
+- mt_rand(min, max) : give a random integer between min and max [inspired from php function mt_rand()](https://www.php.net/manual/fr/function.mt-rand.php)
