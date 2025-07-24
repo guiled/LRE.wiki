@@ -27,20 +27,20 @@ LRE has some optional behaviors that must be manually activated
 - `LRE.autoNum()` that will convert all numeric value into numbers from components, tables, etc. (say goodbye to `parseInt()`). [[See the doc here|Autonum]]
 - `LRE.autoTransl()` that will translate all non numeric string value from components, tables, etc. (say goodbye to `_()` as well). [[See the doc here|Autotransl]]
 
-## LRE features
-- [[Sheet|Sheet]]
-- [[Tables]]
-- [[Components]]
-- [[Repeaters|Repeater]]
-- [[Choices|Choice]] and [[Multichoices|MultiChoice]]
-- [[Containers|Container]]
-- [[Checkbox]]
-- [[Toggles|Toggle]]
-- [[Data providers|DataProvider]]
-- [[LRE global functions|LREMisc]]
-- [[Component groups|Group]]
-- [[Logs|Logs]]
-- [[Events|EventAlias]]
+## LRE features and improvements
+- [[Sheet|Sheet]] : enhanced capabilities and few more functions
+- [[Tables]] : create a table by script, many new functions
+- [[Components]] : enhanced capabilities, many new functions
+- [[Repeaters|Repeater]] : easiest way to handle them
+- [[Choices|Choice]] and [[Multichoices|MultiChoice]] : new functions
+- [[Containers|Container]] : a new way to handle them and their children
+- [[Checkbox]] : few more functions
+- [[Toggles|Toggle]] : a new component to handle icon changing on click
+- [[Data providers|DataProvider]] : a powerful way to handle data dynamically
+- [[LRE global functions|LREMisc]]: few useful functions
+- [[Component groups|Group]] : a new component to group other components
+- [[Logs|Logs]] : a clear useful way to send to log and have a clearer error report
+- [[Events|EventAlias]] : a powerful new way to handle events
 
 ### Breaking changes from LRE 6
 If you were already using LRE 6, you must consider the following breaking changes. The good counterpart is that LRE 7 comes with less breaking changes for vanilla Let's role scripting users.
