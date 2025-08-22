@@ -4,7 +4,7 @@
 
 Multichoice in Let's Role are Choice that are check "exanded + multiple". They have some similar features to choices and can have some strange behaviors that LRE fixes to ease their use.
 
-<img src="images/multichoice-params.jpg" width="150" />
+<img src="images/multichoice-params.png" width="150" />
 
 ## Specific methods
 
