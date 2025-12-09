@@ -76,3 +76,35 @@ Object { id: 2, val: 2.3 }
 Object { id: 3, val: "23E2D" }
 */
 ```
+
+### Automatic number conversion with repeaters
+
+The flag also automatically converts numeric strings in repeater values. When you use repeater methods like `each()` or `map()`, all numeric values in the repeater data are automatically converted to numbers.
+
+```js
+lre.autoNum(true);
+
+// Repeater data like {1: {damage: "2d6", weight: "5"}, 2: {damage: "1d6", weight: "3"}}
+const repeater = sheet.get('inventory');
+
+// Using each() - entryData values are automatically converted
+repeater.each(function(entry, entryData, entryId) {
+    log('Entry ' + entryId + ':');
+    log('  damage: ' + entryData.damage);     // "2d6" (not numeric, stays string)
+    log('  weight: ' + entryData.weight);     // 5 (numeric, converted to number)
+    log('  weight type: ' + typeof entryData.weight); // "number"
+});
+
+// Using map() - all numeric values in the result are converted
+const weights = repeater.map(function(entryData, entryId) {
+    return entryData.weight; // Returns number if numeric, string otherwise
+});
+// Result: {1: 5, 2: 3} (numbers, not strings)
+
+// Direct value access also works
+const repeaterValue = repeater.value();
+// All numeric values in the nested structure are converted
+// {1: {damage: "2d6", weight: 5}, 2: {damage: "1d6", weight: 3}}
+```
+
+The conversion is recursive, so nested objects within repeater entries are also processed. This means you don't need to manually convert numeric strings when working with repeater data.
